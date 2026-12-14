@@ -16,7 +16,8 @@ async function start() {
   const app = createApp();
 
   app.listen(env.port, () => {
-    console.log(`Certify backend listening on http://localhost:${env.port}`);
+    console.log(`Certify backend listening on https://certifyflow.sanjeevchaurasia.me,https://certifyflow1.vercel.app,
+https://certify-flow-bice.vercel.app, https://certify-flow-l6jzz8flj-ciphercore-751.vercel.app, http://localhost:${env.port}`);
     console.log(
       `AI placement: ${env.geminiApiKey ? `Gemini (${env.geminiModel})` : 'Heuristic fallback (set GEMINI_API_KEY in backend/.env)'}`
     );

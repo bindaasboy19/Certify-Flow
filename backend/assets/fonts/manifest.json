@@ -1,0 +1,102 @@
+[
+  {
+    "id": "great-vibes",
+    "label": "Great Vibes",
+    "family": "CertGreatVibes",
+    "category": "script",
+    "filename": "GreatVibes-Regular.ttf",
+    "weight": "normal",
+    "weightRange": "400",
+    "sampleTag": "Elegant Calligraphy"
+  },
+  {
+    "id": "pinyon-script",
+    "label": "Pinyon Script",
+    "family": "CertPinyonScript",
+    "category": "script",
+    "filename": "PinyonScript-Regular.ttf",
+    "weight": "normal",
+    "weightRange": "400",
+    "sampleTag": "Classic Royal Script"
+  },
+  {
+    "id": "alex-brush",
+    "label": "Alex Brush",
+    "family": "CertAlexBrush",
+    "category": "script",
+    "filename": "AlexBrush-Regular.ttf",
+    "weight": "normal",
+    "weightRange": "400",
+    "sampleTag": "Flowing Brush Script"
+  },
+  {
+    "id": "berkshire-swash",
+    "label": "Berkshire Swash",
+    "family": "CertBerkshireSwash",
+    "category": "script",
+    "filename": "BerkshireSwash-Regular.ttf",
+    "weight": "normal",
+    "weightRange": "400",
+    "sampleTag": "Bold Decorative Swash"
+  },
+  {
+    "id": "playfair-display",
+    "label": "Playfair Display",
+    "family": "CertPlayfairDisplay",
+    "category": "serif",
+    "filename": "PlayfairDisplay-SemiBold.ttf",
+    "weight": "600",
+    "weightRange": "400 800",
+    "sampleTag": "Editorial Formal Serif"
+  },
+  {
+    "id": "cinzel",
+    "label": "Cinzel",
+    "family": "CertCinzel",
+    "category": "serif",
+    "filename": "Cinzel-SemiBold.ttf",
+    "weight": "600",
+    "weightRange": "400 800",
+    "sampleTag": "Engraved Diploma Serif"
+  },
+  {
+    "id": "cormorant-garamond",
+    "label": "Cormorant Garamond",
+    "family": "CertCormorantGaramond",
+    "category": "serif",
+    "filename": "CormorantGaramond-Variable.ttf",
+    "weight": "600",
+    "weightRange": "300 700",
+    "sampleTag": "Refined Academic Serif"
+  },
+  {
+    "id": "lora",
+    "label": "Lora",
+    "family": "CertLora",
+    "category": "serif",
+    "filename": "Lora-Variable.ttf",
+    "weight": "600",
+    "weightRange": "400 700",
+    "sampleTag": "Warm Contemporary Serif"
+  },
+  {
+    "id": "montserrat",
+    "label": "Montserrat",
+    "family": "CertMontserrat",
+    "category": "sans",
+    "filename": "Montserrat-SemiBold.ttf",
+    "weight": "600",
+    "weightRange": "300 800",
+    "sampleTag": "Bold Modern Sans"
+  },
+  {
+    "id": "poppins",
+    "label": "Poppins",
+    "family": "CertPoppins",
+    "category": "sans",
+    "filename": "Poppins-SemiBold.ttf",
+    "weight": "600",
+    "weightRange": "600",
+    "sampleTag": "Clean Geometric Sans"
+  }
+]

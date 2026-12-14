@@ -1,0 +1,30 @@
+{
+  "name": "certify-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.8.0",
+    "@napi-rs/canvas": "^0.1.70",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5",
+    "multer": "^1.4.5-lts.2",
+    "nodemailer": "^6.10.0",
+    "p-limit": "^6.2.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^5.0.375",
+    "sharp": "^0.33.5",
+    "xlsx": "^0.18.5",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

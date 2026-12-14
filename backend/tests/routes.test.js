@@ -10,10 +10,18 @@ import { RecipientJob } from '../src/models/RecipientJob.js';
 
 const app = createApp();
 
-test('GET /api/health returns service status', async () => {
-  const res = await request(app).get('/api/health');
+test('GET / and /api/health return service status and cross-origin headers', async () => {
+  const rootRes = await request(app).get('/');
+  assert.equal(rootRes.status, 200);
+  assert.equal(rootRes.body.ok, true);
+
+  const res = await request(app)
+    .get('/api/health')
+    .set('Origin', 'https://certifyflow.sanjeevchaurasia.me');
   assert.equal(res.status, 200);
   assert.equal(res.body.ok, true);
+  assert.equal(res.headers['access-control-allow-origin'], 'https://certifyflow.sanjeevchaurasia.me');
+  assert.equal(res.headers['cross-origin-resource-policy'], 'cross-origin');
   assert.ok(res.body.mail);
 });
 

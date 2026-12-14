@@ -6,7 +6,7 @@ import { normalizeUploadedTemplate, resolveTemplateImagePath } from '../services
 import { analyzeCertificatePlacement } from '../services/aiPlacementService.js';
 import { renderCertificate } from '../services/renderService.js';
 import { listFonts } from '../services/fontService.js';
-import { clampPlacementBox } from '../../../shared/fitText.js';
+import { clampPlacementBox } from '../utils/fitText.js';
 
 const router = express.Router();
 

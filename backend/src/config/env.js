@@ -16,9 +16,14 @@ function normalizeSmtpHost(raw) {
 }
 
 const smtpPort = Number(process.env.SMTP_PORT || 587);
+const corsOrigins = String(process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((s) => s.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 
 export const env = {
   port: Number(process.env.PORT || 5001),
+  corsOrigins,
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/certify',
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
   geminiModel: (process.env.GEMINI_MODEL || 'gemini-4-hydrogen').trim(),

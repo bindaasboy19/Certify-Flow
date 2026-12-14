@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Sparkles } from 'lucide-react';
+import { getTemplateImageUrl } from '../services/api.js';
 import {
   clampPlacementBox,
   computeAutoFitLayout,
   drawFittedText,
-} from '../../../shared/fitText.js';
+} from '../utils/fitText.js';
 
 const MIN_BOX_W = 60;
 const MIN_BOX_H = 30;
@@ -52,9 +53,10 @@ export default function CertificateStudioCanvas({
     img.onload = () => {
       if (active) setBgImage(img);
     };
-    img.src = `/api/templates/${template._id}/image?t=${encodeURIComponent(
+    img.src = getTemplateImageUrl(
+      template._id,
       template.updatedAt || template.createdAt || ''
-    )}`;
+    );
     return () => {
       active = false;
     };

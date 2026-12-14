@@ -14,8 +14,36 @@ export function createApp() {
   initFonts();
 
   const app = express();
-  app.use(cors());
+
+  const corsOptions = {
+    origin(origin, callback) {
+      if (!origin || env.corsOrigins.length === 0) {
+        return callback(null, true);
+      }
+      const normalized = origin.replace(/\/+$/, '');
+      if (env.corsOrigins.includes('*') || env.corsOrigins.includes(normalized)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Origin ${origin} not allowed by CORS`));
+    },
+    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+    exposedHeaders: ['X-Computed-Font-Size', 'Content-Disposition'],
+  };
+
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
+
+  // Allow cross-origin canvas image reads & custom font loading when frontend/backend are separate apps
+  app.use((_req, res, next) => {
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    next();
+  });
+
   app.use(express.json({ limit: '20mb' }));
+
+  app.get('/', (_req, res) => {
+    res.json({ service: 'Certify API', ok: true, health: '/api/health' });
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({

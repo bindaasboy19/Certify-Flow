@@ -1,5 +1,21 @@
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+
+export const API_BASE_URL = rawApiUrl;
+
+export function apiUrl(path = '') {
+  if (!path) return API_BASE_URL;
+  if (/^https?:\/\//i.test(path)) return path;
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return `${API_BASE_URL}${normalizedPath}`;
+}
+
+export function getTemplateImageUrl(templateId, cacheKey = '') {
+  const base = apiUrl(`/api/templates/${templateId}/image`);
+  return cacheKey ? `${base}?t=${encodeURIComponent(cacheKey)}` : base;
+}
+
 async function requestJson(url, options = {}) {
-  const res = await fetch(url, options);
+  const res = await fetch(apiUrl(url), options);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || `Request failed (${res.status})`);
@@ -40,7 +56,7 @@ export const api = {
     }),
 
   downloadRenderedPreview: async (id, payload) => {
-    const res = await fetch(`/api/templates/${id}/render-preview`, {
+    const res = await fetch(apiUrl(`/api/templates/${id}/render-preview`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),

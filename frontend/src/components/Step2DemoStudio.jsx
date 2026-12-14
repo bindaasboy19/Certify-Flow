@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import CertificateStudioCanvas from './CertificateStudioCanvas.jsx';
 import { api } from '../services/api.js';
-import { clampPlacementBox } from '../../../shared/fitText.js';
+import { clampPlacementBox } from '../utils/fitText.js';
 
 const DEMO_PRESETS = [
   { label: 'Short', value: 'Ali' },

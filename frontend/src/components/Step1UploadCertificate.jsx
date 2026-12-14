@@ -12,7 +12,7 @@ import {
   ArrowRight,
   ShieldCheck,
 } from 'lucide-react';
-import { api } from '../services/api.js';
+import { api, getTemplateImageUrl } from '../services/api.js';
 import { UploadDropIllustration } from './Illustrations.jsx';
 
 function formatBytes(bytes = 0) {
@@ -332,7 +332,7 @@ export default function Step1UploadCertificate({
                 className="w-full flex items-center gap-3 rounded-xl border border-[#E6EAF2] bg-white p-2.5 text-left hover:border-[#3B5BDB] hover:bg-[#F8F9FC] transition group"
               >
                 <img
-                  src={`/api/templates/${tpl._id}/image`}
+                  src={getTemplateImageUrl(tpl._id)}
                   alt={tpl.title}
                   className="w-16 h-12 object-cover rounded-lg border border-slate-200 bg-slate-100 shrink-0"
                 />

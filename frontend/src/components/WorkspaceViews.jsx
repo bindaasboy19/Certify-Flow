@@ -12,7 +12,7 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 import { EmptyStateIllustration } from './Illustrations.jsx';
-import { api } from '../services/api.js';
+import { api, getTemplateImageUrl } from '../services/api.js';
 
 function formatStatusLabel(status) {
   switch (status) {
@@ -178,7 +178,7 @@ export function TemplatesView({ templates = [], onOpenTemplate, onUploadNew }) {
             >
               <div className="aspect-[16/10] bg-slate-100 relative overflow-hidden border-b border-[#E6EAF2]">
                 <img
-                  src={`/api/templates/${tpl._id}/image`}
+                  src={getTemplateImageUrl(tpl._id)}
                   alt={tpl.title}
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />

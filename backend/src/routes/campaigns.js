@@ -10,7 +10,7 @@ import {
   maybeSendCampaignReport,
   refreshCampaignStats,
 } from '../services/campaignWorker.js';
-import { clampPlacementBox } from '../../../shared/fitText.js';
+import { clampPlacementBox } from '../utils/fitText.js';
 
 const router = express.Router();
 

@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { PDFDocument } from 'pdf-lib';
-import { computeAutoFitLayout, drawFittedText } from '../../../shared/fitText.js';
+import { computeAutoFitLayout, drawFittedText } from '../utils/fitText.js';
 import { getFontById } from './fontService.js';
 import { resolveTemplateImagePath } from './templateService.js';
 

@@ -12,7 +12,7 @@ export default defineConfig({
     },
     proxy: {
       '/api': {
-        target: 'http://localhost:5001, https://certify-flow.onrender.com',
+        target: process.env.VITE_DEV_PROXY_TARGET || 'http://localhost:5001',
         changeOrigin: true,
       },
     },

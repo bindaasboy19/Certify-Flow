@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import { GoogleGenAI } from '@google/genai';
 import { env } from '../config/env.js';
-import { clampPlacementBox, DEFAULT_PLACEMENT_BOX } from '../../../shared/fitText.js';
+import { clampPlacementBox, DEFAULT_PLACEMENT_BOX } from '../utils/fitText.js';
 
 const PLACEMENT_RESPONSE_SCHEMA = {
   type: 'object',

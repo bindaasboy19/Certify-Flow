@@ -5,7 +5,9 @@ import XLSX from 'xlsx';
 import { createCanvas } from '@napi-rs/canvas';
 import { PDFDocument } from 'pdf-lib';
 
-import { computeAutoFitLayout } from '../../shared/fitText.js';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { computeAutoFitLayout } from '../src/utils/fitText.js';
 import { initFonts, listFonts } from '../src/services/fontService.js';
 import { normalizeUploadedTemplate, resolveTemplateImagePath } from '../src/services/templateService.js';
 import { renderCertificate } from '../src/services/renderService.js';
@@ -235,4 +237,16 @@ test('buildDispatchReport includes full campaign details, HTML table, and formul
   const csvStr = report.csvBuffer.toString('utf8');
   assert.ok(csvStr.includes("'=CMD()User"));
   assert.ok(csvStr.includes('aarav@example.com'));
+});
+
+test('frontend and backend fitText utilities stay in sync', () => {
+  const testDir = path.dirname(fileURLToPath(import.meta.url));
+  const backendFit = fs.readFileSync(
+    path.resolve(testDir, '../src/utils/fitText.js'),
+    'utf8'
+  );
+  const frontendFitPath = path.resolve(testDir, '../../frontend/src/utils/fitText.js');
+  if (fs.existsSync(frontendFitPath)) {
+    assert.equal(backendFit, fs.readFileSync(frontendFitPath, 'utf8'));
+  }
 });

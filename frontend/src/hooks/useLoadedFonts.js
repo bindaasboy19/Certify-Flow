@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { apiUrl } from '../services/api.js';
 
 const loadedFamilyCache = new Set();
 
@@ -13,10 +14,11 @@ export function useLoadedFonts(fonts) {
       let changed = false;
       await Promise.all(
         fonts.map(async (font) => {
-          const cacheKey = `${font.family}::${font.url}`;
+          const resolvedUrl = apiUrl(font.url);
+          const cacheKey = `${font.family}::${resolvedUrl}`;
           if (loadedFamilyCache.has(cacheKey)) return;
           try {
-            const face = new FontFace(font.family, `url(${font.url})`, {
+            const face = new FontFace(font.family, `url(${resolvedUrl})`, {
               weight: font.weightRange || font.weight || 'normal',
             });
             const loaded = await face.load();

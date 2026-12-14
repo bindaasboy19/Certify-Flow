@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { DEFAULT_PLACEMENT_BOX } from '../../../shared/fitText.js';
+import { DEFAULT_PLACEMENT_BOX } from '../utils/fitText.js';
 
 const placementBoxSchema = new mongoose.Schema(
   {
